@@ -1,6 +1,7 @@
 # Table of Contents
 - [[Home]]
   - [[.NET]]
+    - [[ The history of C# ]]
     - [[Enum]]
     - [[Pour-connaître-les-frameworks-installés]]
     - [[c# : operateur is + cast]]
