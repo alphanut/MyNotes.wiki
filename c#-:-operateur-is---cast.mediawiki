@@ -1,0 +1,3 @@
+On peut écrire sur la même ligne la vérification du type et le cast en ce type si c'est le bon type:
+
+<img width="522" height="239" alt="image" src="https://github.com/user-attachments/assets/10339dab-7352-43fc-a947-212fa7c2eaf6" />
