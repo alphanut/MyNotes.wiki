@@ -1,7 +1,7 @@
 # Table of Contents
 - [[Home]]
   - [[.NET]]
-    - <a href="https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history" target="_blank">The history of C#</a>
+    - [ The history of C# ](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history)
     - [[Enum]]
     - [[Pour-connaître-les-frameworks-installés]]
     - [[c# : operateur is + cast]]
