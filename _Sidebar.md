@@ -1,5 +1,5 @@
 # Table of Contents
 - [[Home]]
-  - [[.NET]]
-  - [[Bash]]
-  - [[ C++ ]]
+- [[.NET]]
+- [[Bash]]
+- [[ C++ ]]
