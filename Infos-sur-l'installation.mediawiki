@@ -1,0 +1,3 @@
+Exécuter en ligne de commande: dotnet
+
+<img width="390" height="217" alt="image" src="https://github.com/user-attachments/assets/eb3e67dc-20a8-4aa8-885f-79697e727252" />
