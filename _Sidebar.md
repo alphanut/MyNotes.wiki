@@ -7,5 +7,6 @@
     - [[Infos sur l'installation]]
     - [[ ?. and ?[] ]]
     - [[ ?? and ??= operators ‐ the null‐coalescing operators ]]
+    - [[ Index from end operator ^ ]]
   - [[Bash]]
   - [[ C++ ]]
