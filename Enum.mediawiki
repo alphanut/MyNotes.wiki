@@ -7,6 +7,7 @@ enum E
     C = 4,   /* index 2 */
     D = 4    /* index 3, duplicate use of 4 */
 }
+
 voidMain()
 {
     E e = E.C;
