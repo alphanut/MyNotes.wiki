@@ -1,14 +1,5 @@
 # Table of Contents
 - [[Home]]
   - [[.NET]]
-    - [ The history of C# ](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history)
-    - [[Enum]]
-    - [[Pour-connaître-les-frameworks-installés]]
-    - [[c# : operateur is + cast]]
-    - [[Infos sur l'installation]]
-    - [[ ?. and ?[] ]]
-    - [[ ?? and ??= operators ‐ the null‐coalescing operators ]]
-    - [[ Index from end operator ^ ]]
-    - [[ Range operator .. ]]
   - [[Bash]]
   - [[ C++ ]]
