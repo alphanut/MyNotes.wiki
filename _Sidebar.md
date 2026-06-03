@@ -8,5 +8,6 @@
     - [[ ?. and ?[] ]]
     - [[ ?? and ??= operators ‐ the null‐coalescing operators ]]
     - [[ Index from end operator ^ ]]
+    - [[ Range operator .. ]]
   - [[Bash]]
   - [[ C++ ]]
