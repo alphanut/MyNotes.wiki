@@ -8,7 +8,7 @@ enum E
     D = 4    /* index 3, duplicate use of 4 */
 }
 
-voidMain()
+void Main()
 {
     E e = E.C;
     int index = Array.IndexOf(Enum.GetValues(e.GetType()), e); // index is 2
