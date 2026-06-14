@@ -1,1 +1,3 @@
 Toutes les astuces au sujet de Windows
+
+- [[ Windows 11 ‐ Désactiver "Afficher plus d'option" dans l'explorateur de fichiers ]]
