@@ -40,3 +40,43 @@ Si vous êtes bloqué, dites-moi :
 [9] [[https://learn.microsoft.com](https://learn.microsoft.com/fr-fr/answers/questions/3880714/lorsque-jallume-mon-ordinateur-le-message-suivant)](https://learn.microsoft.com/fr-fr/answers/questions/3880714/lorsque-jallume-mon-ordinateur-le-message-suivant)
 [10] [[https://jt-informatique.fr](https://jt-informatique.fr/actualites/rapport-de-probleme-dans-lentree-de-demarrage-windows-solutions/)](https://jt-informatique.fr/actualites/rapport-de-probleme-dans-lentree-de-demarrage-windows-solutions/)
 [11] [[https://support.lenovo.com](https://support.lenovo.com/ca/fr/solutions/ht117129)](https://support.lenovo.com/ca/fr/solutions/ht117129)
+
+
+Le code d'erreur KERNEL_SECURITY_CHECK_FAILURE (0x139) confirme que la mise à jour de sécurité Windows (KB5007651) a corrompu un pilote essentiel ou le noyau du système lors du chargement.
+Comme le système plante avant de démarrer, vous devez forcer sa suppression hors-ligne depuis l'Invite de commandes de l'écran de récupération.
+## Étape 1 : Trouver la lettre de votre lecteur Windows
+En mode de récupération, la lettre du disque change souvent (ce n'est pas toujours C:).
+
+   1. Dans l'invite de commandes, tapez C: et appuyez sur Entrée.
+   2. Tapez dir et appuyez sur Entrée.
+   3. Si vous voyez les dossiers Program Files et Windows, vous êtes sur le bon lecteur. Si ce n'est pas le cas, essayez avec D:, puis dir, jusqu'à trouver le bon. (Nous utiliserons C: dans les étapes suivantes, ajustez si nécessaire). [1, 2] 
+
+## Étape 2 : Désinstaller la mise à jour via DISM
+L'outil classique wusa échoue souvent en mode de récupération. Utilisez plutôt l'outil DISM qui cible directement le disque :
+
+   1. Tapez la commande suivante pour lister les packages installés (remplacez C: par votre lettre de lecteur si besoin) :
+   dism /Image:C:\ /Get-Packages /Format:Table
+   2. Faites défiler la liste pour repérer le nom complet du package contenant KB5007651 (il ressemble à Package_for_RollupFix~31bf3856ad364e35~amd64~~...).
+   3. Tapez la commande de suppression suivante en sélectionnant ou copiant le nom complet du package :
+   dism /Image:C:\ /Remove-Package /PackageName:NOM_COMPLET_DU_PACKAGE
+   4. Appuyez sur Entrée et attendez la confirmation de la suppression. [3] 
+
+## Étape 3 : Désactiver temporairement l'isolation du noyau (Si le crash persiste)
+La KB5007651 gère la sécurité de l'isolation du noyau (LSA). Si le bug bloque toujours le démarrage, désactivez cette option via le Registre depuis l'invite de commandes :
+
+   1. Tapez cette commande exacte pour modifier le Registre de votre Windows et appuyez sur Entrée :
+   reg add "HKLM\SYSTEM\CurrentControlSet\Control\Lsa" /v RunAsPPL /t REG_DWORD /d 0 /f
+   2. Tapez ensuite celle-ci et appuyez sur Entrée :
+   reg add "HKLM\SYSTEM\CurrentControlSet\Control\Lsa" /v LsaCfgFlags /t REG_DWORD /d 0 /f
+   3. Tapez exit, redémarrez le PC normalement. [4] 
+
+Pour vous guider au mieux si une erreur s'affiche :
+
+* Quelle lettre de lecteur contient vos dossiers Windows (C: ou D:) ?
+* La commande DISM a-t-elle réussi à trouver et supprimer le package KB5007651 ?
+
+
+[1] [[https://learn.microsoft.com](https://learn.microsoft.com/fr-fr/answers/questions/3991848/code-derreur-0x800704b3-ou-0x80070057-le-syst-me-n)](https://learn.microsoft.com/fr-fr/answers/questions/3991848/code-derreur-0x800704b3-ou-0x80070057-le-syst-me-n)
+[2] [[https://learn.microsoft.com](https://learn.microsoft.com/fr-fr/troubleshoot/windows-server/licensing-and-activation/error-0xc004e002-during-activation)](https://learn.microsoft.com/fr-fr/troubleshoot/windows-server/licensing-and-activation/error-0xc004e002-during-activation)
+[3] [[https://www.bitdefender.fr](https://www.bitdefender.fr/consumer/support/answer/45744/)](https://www.bitdefender.fr/consumer/support/answer/45744/)
+[4] [[https://learn.microsoft.com](https://learn.microsoft.com/fr-fr/answers/questions/3877813/ordinateur-verrouill-par-windows-ou-microsoft-suit)](https://learn.microsoft.com/fr-fr/answers/questions/3877813/ordinateur-verrouill-par-windows-ou-microsoft-suit)
