@@ -20,3 +20,21 @@ Create one script file and save it on drive.
 Once we create script file after that run following commands in C# Interactive.  
 <img width="624" height="238" alt="image" src="https://github.com/user-attachments/assets/c2b65de1-b55d-4b90-98f8-39cba05ab201" />
 
+* Navigating History
+
+Navigate History lets you quickly cycle through your previous submissions in the Interactive Window for editing or resubmission.
+
+Press **Alt+UpArrow** to replace the current submission with a previous submission. Use **Alt+DownArrow** cycle backwards through previous submission navigation.
+
+* Navigating History by Prefix
+
+Navigate History by Prefix lets you type a prefix and quickly cycle through your previous submissions in the Interactive Window that contain that prefix.
+
+Press **Ctrl+Alt+UpArrow** to replace the current submission with a previous submission that contains the prefix. Use **Ctrl+Alt+DownArrow** cycle backwards through previous submission navigation.
+
+* Multi-line Support
+
+The Interactive Window supports multi-line submissions. Any incomplete statement, declaration, or expression will be treated as part of a multi-line submission. To force an expression to be evaluated, press **Ctrl+Enter** and to force a new-line, without completing the submission, press **Shift-Enter**.
+
+You can also press **Ctrl+Enter** within a previous submission to append the previous submission to the current submission.
+
