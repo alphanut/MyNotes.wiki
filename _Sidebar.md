@@ -2,6 +2,6 @@
 - [[Home]]
 - [[.NET]]
 - [[Bash]]
-- [[ C++ ]]
+- [[ Cpp ]]
 - [[Windows]]
 - [[Finance]]
