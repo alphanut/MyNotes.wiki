@@ -1,1 +1,2 @@
 - [[ Stream manipulator ]]
+- [[ Split string ]]
